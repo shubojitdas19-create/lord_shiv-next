@@ -1,12 +1,54 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Banknote, MapPin, PackageCheck, Phone, ShieldCheck, Truck } from "lucide-react";
-import { STORE_INFO } from "@/data/store";
+import {
+  Banknote,
+  MapPin,
+  PackageCheck,
+  PackageSearch,
+  Phone,
+  ShieldCheck,
+  Star,
+  Truck,
+} from "lucide-react";
+import { STORE_INFO, getWhatsAppUrl } from "@/data/store";
+import { WhatsAppIcon } from "./WhatsAppIcon";
+
+const REVIEWS = [
+  {
+    name: "Sunita Verma",
+    city: "Dwarka, Delhi",
+    text: "Ordered 2 embroidered suit sets from the 10:30 AM Live. Same fabric & embroidery as shown on camera. Got parcel in 2 days!",
+    item: "Embroidered Suit Set",
+  },
+  {
+    name: "Ritu Sharma",
+    city: "Jaipur, Rajasthan",
+    text: "Best wholesale prices with Cash on Delivery! No hidden charges and WhatsApp support is super fast and polite.",
+    item: "Pakistani Party Suit",
+  },
+  {
+    name: "Imran Khan",
+    city: "Lucknow, UP",
+    text: "Bought Men's Coat Pant for ₹1,499 — fitting and cloth quality easily looks like ₹4,000+ showroom piece.",
+    item: "Men's Coat Pant 2-Piece",
+  },
+];
 
 export function BudgetAndTrustSection() {
+  const [trackInput, setTrackInput] = useState("");
+
+  const handleTrackSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const query = trackInput.trim() || "my recent order";
+    const url = getWhatsAppUrl(
+      `Hi Lord Shiv Collection! Please share the tracking status for Order / Mobile: ${query}`
+    );
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-10">
       {/* Budget Deals */}
@@ -143,6 +185,90 @@ export function BudgetAndTrustSection() {
             );
           })}
         </div>
+      </section>
+
+      {/* Customer Reviews Strip */}
+      <section id="reviews">
+        <div className="flex items-end justify-between mb-4">
+          <div>
+            <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-700">
+              <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+              4.9 Rated • 10K+ Happy Buyers
+            </span>
+            <h2 className="font-heading font-bold text-xl sm:text-2xl text-slate-900">
+              What Our Customers Say
+            </h2>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {REVIEWS.map((rev, i) => (
+            <motion.div
+              key={rev.name}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.35, delay: i * 0.05 }}
+              className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center gap-0.5 text-amber-500">
+                  {Array.from({ length: 5 }).map((_, idx) => (
+                    <Star key={idx} className="w-3.5 h-3.5 fill-amber-500" />
+                  ))}
+                </div>
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  &ldquo;{rev.text}&rdquo;
+                </p>
+              </div>
+              <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                <div>
+                  <span className="font-bold text-slate-900 block">{rev.name}</span>
+                  <span className="text-slate-500 text-[11px]">{rev.city}</span>
+                </div>
+                <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold">
+                  Verified COD
+                </span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Track Your Order on WhatsApp */}
+      <section
+        id="track-order"
+        className="rounded-2xl bg-slate-900 text-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-md"
+      >
+        <div className="space-y-1 max-w-xl">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-400">
+            <PackageSearch className="w-4 h-4" />
+            Quick Parcel Tracking
+          </span>
+          <h2 className="font-heading font-bold text-xl sm:text-2xl">
+            Already Ordered? Track Your Parcel on WhatsApp
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-300">
+            Enter your Order ID (e.g. LSC-4821) or 10-digit Mobile Number to get your live courier update instantly.
+          </p>
+        </div>
+
+        <form onSubmit={handleTrackSubmit} className="flex flex-col sm:flex-row gap-2.5 shrink-0">
+          <input
+            type="text"
+            value={trackInput}
+            onChange={(e) => setTrackInput(e.target.value)}
+            placeholder="Order ID or Mobile No."
+            className="h-11 px-4 rounded-xl bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none sm:w-56"
+          />
+          <button
+            type="submit"
+            className="h-11 px-5 rounded-xl bg-[#25D366] text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 hover:bg-[#20bd5a] active:scale-[0.98] transition"
+          >
+            <WhatsAppIcon className="w-4 h-4" />
+            <span>Track on WhatsApp</span>
+          </button>
+        </form>
       </section>
 
       {/* Visit Dwarka Sector 1 Showroom */}

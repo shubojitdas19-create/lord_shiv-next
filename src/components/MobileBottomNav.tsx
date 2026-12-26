@@ -15,7 +15,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile bottom navigation"
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] px-2 grid grid-cols-5 items-center"
+      className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] px-2 grid grid-cols-5 items-center"
     >
       <Link
         href="/"
@@ -37,18 +37,22 @@ export function MobileBottomNav() {
         <span>Shop</span>
       </Link>
 
-      {/* CENTER: Elevated Original WhatsApp Logo */}
+      {/* CENTER: Highlighted Elevated Original WhatsApp Logo */}
       <div className="flex flex-col items-center justify-center relative">
+        <span
+          aria-hidden="true"
+          className="absolute -top-6 w-14 h-14 rounded-full bg-[#25D366]/35 animate-ping"
+        />
         <a
           href={getWhatsAppUrl("Hi Lord Shiv Collection! I want to order.")}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Order on WhatsApp"
-          className="-mt-6 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-[0_6px_18px_rgba(37,211,102,0.45)] ring-4 ring-white active:scale-95 transition"
+          className="relative -mt-6 w-14 h-14 rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white flex items-center justify-center shadow-[0_6px_22px_rgba(37,211,102,0.55)] ring-4 ring-white border-2 border-amber-300 active:scale-95 transition"
         >
           <WhatsAppIcon className="w-7 h-7" />
         </a>
-        <span className="text-[10px] font-bold text-[#15803D] mt-0.5">
+        <span className="text-[10px] font-extrabold text-[#15803D] mt-0.5 tracking-tight">
           Order
         </span>
       </div>

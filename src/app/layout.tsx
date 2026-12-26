@@ -23,6 +23,16 @@ export const metadata: Metadata = {
   title: "Lord Shiv Collection | Sabse Saste Fashion Deals — Men, Women & Kids",
   description:
     "Shop trendy Ladies Suits, Kurtis, Men's Coat Pant, T-Shirts & Kids Party Wear at wholesale & retail prices from Dwarka Sector 1, New Delhi. Free Shipping & COD Available.",
+  icons: {
+    icon: "/images/logo.jpg",
+    apple: "/images/logo.jpg",
+  },
+  openGraph: {
+    title: "Lord Shiv Collection | Sabse Saste Fashion Deals",
+    description:
+      "Wholesale & Retail Fashion for Men, Women & Kids • Free Shipping All India & Cash on Delivery.",
+    images: ["/images/logo.jpg"],
+  },
 };
 
 export default function RootLayout({
