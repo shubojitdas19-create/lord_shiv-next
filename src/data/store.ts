@@ -23,7 +23,10 @@ export const STORE_INFO = {
     "https://www.google.com/maps/search/?api=1&query=RZD-79+Mahaveer+Vihar+Dwarka+Sector+1+New+Delhi+110045",
 } as const;
 
-export function getWhatsAppUrl(message: string, phone = STORE_INFO.phones.primaryWhatsapp): string {
+export function getWhatsAppUrl(
+  message: string,
+  phone: string = STORE_INFO.phones.primaryWhatsapp
+): string {
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 
@@ -35,6 +38,7 @@ export interface CategoryItem {
   badge?: string;
   description: string;
   accentColor: string;
+  image: string;
 }
 
 export const CATEGORIES: CategoryItem[] = [
@@ -45,6 +49,7 @@ export const CATEGORIES: CategoryItem[] = [
     startingPrice: 349,
     description: "Suits, Kurtis & Sarees",
     accentColor: "#FFF1F2",
+    image: "/images/stitch/image_2.png",
   },
   {
     id: "men",
@@ -53,6 +58,7 @@ export const CATEGORIES: CategoryItem[] = [
     startingPrice: 99,
     description: "T-Shirts, Shirts & Coats",
     accentColor: "#EFF6FF",
+    image: "/images/stitch/image_3.png",
   },
   {
     id: "kids",
@@ -61,6 +67,7 @@ export const CATEGORIES: CategoryItem[] = [
     startingPrice: 485,
     description: "Party Gowns & Winter Sets",
     accentColor: "#FEF3C7",
+    image: "/images/stitch/image_4.png",
   },
   {
     id: "winter",
@@ -69,6 +76,7 @@ export const CATEGORIES: CategoryItem[] = [
     startingPrice: 549,
     description: "Jackets, Hoodies & Shawls",
     accentColor: "#F1F5F9",
+    image: "/images/stitch/image_5.png",
   },
   {
     id: "party",
@@ -77,6 +85,7 @@ export const CATEGORIES: CategoryItem[] = [
     startingPrice: 849,
     description: "Festive & Wedding Suits",
     accentColor: "#FDF4FF",
+    image: "/images/stitch/image_6.png",
   },
   {
     id: "under-999",
@@ -86,5 +95,6 @@ export const CATEGORIES: CategoryItem[] = [
     badge: "HOT DEALS",
     description: "Best Budget Picks",
     accentColor: "#FEF2F2",
+    image: "/images/stitch/image_7.png",
   },
 ];

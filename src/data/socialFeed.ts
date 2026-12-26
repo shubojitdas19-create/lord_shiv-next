@@ -3,12 +3,12 @@ export type SocialPlatform = "youtube" | "instagram" | "facebook";
 export interface SocialMediaPost {
   id: string;
   platform: SocialPlatform;
-  format: "reel" | "live" | "post";
+  format: "live" | "reel" | "post";
   title: string;
   offerTag: string;
   timingOrDate: string;
   url: string;
-  embedId?: string;
+  thumbnail: string;
   linkedProductSlug?: string;
   thumbnailAccent: string;
 }
@@ -18,10 +18,11 @@ export const SOCIAL_FEED: SocialMediaPost[] = [
     id: "s1",
     platform: "youtube",
     format: "live",
-    title: "Today's Trending Live Sale — Ladies Suit Sets & Winter Wear",
-    offerTag: "SUITS FROM ₹499",
-    timingOrDate: "LIVE DAILY • 10:30 AM & 3:00 PM",
+    title: "Today's Live Store Haul — Ladies Suits & Kurtis",
+    offerTag: "LIVE DAILY 10:30 AM • SUITS FROM ₹499",
+    timingOrDate: "YouTube Live (@lordshivcollection515)",
     url: "https://www.youtube.com/@lordshivcollection515/streams",
+    thumbnail: "/images/stitch/image_14.png",
     linkedProductSlug: "embroidered-ladies-suit-set",
     thumbnailAccent: "#DC2626",
   },
@@ -29,10 +30,11 @@ export const SOCIAL_FEED: SocialMediaPost[] = [
     id: "s2",
     platform: "instagram",
     format: "reel",
-    title: "₹850 Wala Embroidered Suit Set — Limited Stock Deal",
+    title: "Embroidered Suit Sets — Counter Reel",
     offerTag: "₹850 WALA JUST ₹649",
-    timingOrDate: "Instagram Reel",
+    timingOrDate: "Instagram Reel (@lord_shiv_collection_)",
     url: "https://www.instagram.com/lord_shiv_collection_/",
+    thumbnail: "/images/stitch/image_15.png",
     linkedProductSlug: "embroidered-ladies-suit-set",
     thumbnailAccent: "#E1306C",
   },
@@ -40,10 +42,11 @@ export const SOCIAL_FEED: SocialMediaPost[] = [
     id: "s3",
     platform: "instagram",
     format: "reel",
-    title: "Daily Parcel Dispatch Proof — Dwarka Sector 1 Store",
-    offerTag: "100% TRUSTED DISPATCH",
-    timingOrDate: "Instagram Reel",
+    title: "Today's All-India Dispatched Parcels",
+    offerTag: "DAILY PARCEL DISPATCH • DWARKA SEC-1",
+    timingOrDate: "Instagram Reel (Dispatch Proof)",
     url: "https://www.instagram.com/lord_shiv_collection_/",
+    thumbnail: "/images/stitch/image_16.png",
     linkedProductSlug: "pakistani-party-suit",
     thumbnailAccent: "#15803D",
   },
@@ -52,20 +55,22 @@ export const SOCIAL_FEED: SocialMediaPost[] = [
     platform: "youtube",
     format: "reel",
     title: "Men's Coat Pant & Winter Jacket Wholesale Rates",
-    offerTag: "COAT PANT ₹1,499",
-    timingOrDate: "YouTube Short",
+    offerTag: "COAT PANT ₹1,499 (MRP ₹4,599)",
+    timingOrDate: "YouTube Short (@lordshivcollection515)",
     url: "https://www.youtube.com/@lordshivcollection515/shorts",
+    thumbnail: "/images/stitch/image_17.png",
     linkedProductSlug: "mens-coat-pant-set",
-    thumbnailAccent: "#B45309",
+    thumbnailAccent: "#D97706",
   },
   {
     id: "s5",
     platform: "facebook",
     format: "post",
-    title: "Kids Winter & Princess Party Gowns — Fresh Stock Arrived",
+    title: "Kids Princess Party Gowns & Winter Sets",
     offerTag: "KIDS WEAR FROM ₹485",
-    timingOrDate: "Facebook Update",
+    timingOrDate: "Facebook Store Update",
     url: "https://www.facebook.com/share/1cokv819Zb/",
+    thumbnail: "/images/stitch/image_18.png",
     linkedProductSlug: "girls-party-wear-gown",
     thumbnailAccent: "#1877F2",
   },
