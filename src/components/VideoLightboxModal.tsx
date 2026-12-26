@@ -1,9 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ExternalLink, Play, ShoppingBag, X } from "lucide-react";
+import { ExternalLink, ShoppingBag, X } from "lucide-react";
 import type { SocialMediaPost } from "@/data/socialFeed";
 import { getWhatsAppUrl } from "@/data/store";
 import { WhatsAppIcon } from "./WhatsAppIcon";
@@ -15,6 +15,17 @@ export function VideoLightboxModal({
   post: SocialMediaPost | null;
   onClose: () => void;
 }) {
+  useEffect(() => {
+    if (!post) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [post, onClose]);
+
+  const isVertical = post?.format === "reel";
+
   return (
     <AnimatePresence>
       {post && (
@@ -24,66 +35,76 @@ export function VideoLightboxModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs"
+            className="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 top-1/2 -translate-y-1/2 z-50 w-auto sm:w-full sm:max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200"
+            role="dialog"
+            aria-modal="true"
+            aria-label={post.title}
+            className="fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 top-1/2 -translate-y-1/2 z-50 w-auto sm:w-full sm:max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 max-h-[92dvh] flex flex-col"
           >
             {/* Modal Header */}
-            <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-3">
+            <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-3 shrink-0">
               <div className="min-w-0">
-                <span className="text-[11px] font-bold uppercase tracking-wide text-amber-700">
+                <span className="text-[11px] font-bold uppercase tracking-wide text-amber-700 block">
                   {post.timingOrDate}
                 </span>
                 <h3 className="font-heading font-bold text-sm sm:text-base text-slate-900 truncate">
                   {post.title}
                 </h3>
               </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close video preview"
-                className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-600 hover:bg-slate-100 shrink-0"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <a
+                  href={post.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open on ${post.platform}`}
+                  className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-100"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close video preview"
+                  className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-600 hover:bg-slate-100"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
-            {/* Visual Video Preview */}
-            <div className="relative aspect-[4/3] bg-slate-900 overflow-hidden">
-              <img
-                src={post.thumbnail}
-                alt={post.title}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
-              <a
-                href={post.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-white group"
+            {/* On-Site Embedded Video Player */}
+            <div className="relative bg-slate-950 flex items-center justify-center overflow-hidden">
+              <div
+                className={
+                  isVertical
+                    ? "w-full max-w-[340px] aspect-[9/14] max-h-[56dvh] mx-auto"
+                    : "w-full aspect-video"
+                }
               >
-                <span className="w-16 h-16 rounded-full bg-white/90 text-slate-900 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-                  <Play className="w-7 h-7 fill-slate-900 ml-0.5" />
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-slate-950/75 backdrop-blur-xs text-xs font-bold inline-flex items-center gap-1.5">
-                  <span>Watch Full Video on {post.platform.toUpperCase()}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </span>
-              </a>
-              <div className="absolute bottom-3 left-3">
-                <span className="px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-extrabold shadow-md">
+                <iframe
+                  key={post.id}
+                  src={post.embedUrl}
+                  title={post.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="w-full h-full border-0"
+                />
+              </div>
+              <div className="absolute bottom-2.5 left-3 pointer-events-none">
+                <span className="px-2.5 py-1 rounded-md bg-red-600/95 text-white text-[11px] font-extrabold shadow-md">
                   {post.offerTag}
                 </span>
               </div>
             </div>
 
             {/* Pinned Conversion Action Bar */}
-            <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row gap-2.5">
+            <div className="p-3.5 sm:p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row gap-2.5 shrink-0">
               <a
                 href={getWhatsAppUrl(
                   `Hi Lord Shiv Collection! I saw your ${post.platform} video "${post.title}" (${post.offerTag}). Please share details to order!`
