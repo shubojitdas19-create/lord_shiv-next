@@ -87,7 +87,7 @@ export function BudgetAndTrustSection() {
               </p>
             </div>
             <img
-              src="/images/stitch/image_13.png"
+              src="/images/stitch/image_13.webp"
               alt="Under ₹499 cotton T-shirts"
               className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover border border-amber-200 shrink-0 group-hover:scale-105 transition-transform"
             />
@@ -109,7 +109,7 @@ export function BudgetAndTrustSection() {
               </p>
             </div>
             <img
-              src="/images/stitch/image_8.png"
+              src="/images/stitch/image_8.webp"
               alt="Under ₹999 party and winter outfits"
               className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover border border-red-200 shrink-0 group-hover:scale-105 transition-transform"
             />

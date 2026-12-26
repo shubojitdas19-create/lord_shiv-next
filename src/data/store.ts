@@ -49,7 +49,7 @@ export const CATEGORIES: CategoryItem[] = [
     startingPrice: 349,
     description: "Suits, Kurtis & Sarees",
     accentColor: "#FFF1F2",
-    image: "/images/stitch/image_2.png",
+    image: "/images/stitch/image_2.webp",
   },
   {
     id: "men",
@@ -58,7 +58,7 @@ export const CATEGORIES: CategoryItem[] = [
     startingPrice: 99,
     description: "T-Shirts, Shirts & Coats",
     accentColor: "#EFF6FF",
-    image: "/images/stitch/image_3.png",
+    image: "/images/stitch/image_3.webp",
   },
   {
     id: "kids",
@@ -67,7 +67,7 @@ export const CATEGORIES: CategoryItem[] = [
     startingPrice: 485,
     description: "Party Gowns & Winter Sets",
     accentColor: "#FEF3C7",
-    image: "/images/stitch/image_4.png",
+    image: "/images/stitch/image_4.webp",
   },
   {
     id: "winter",
@@ -76,7 +76,7 @@ export const CATEGORIES: CategoryItem[] = [
     startingPrice: 549,
     description: "Jackets, Hoodies & Shawls",
     accentColor: "#F1F5F9",
-    image: "/images/stitch/image_5.png",
+    image: "/images/stitch/image_5.webp",
   },
   {
     id: "party",
@@ -85,7 +85,7 @@ export const CATEGORIES: CategoryItem[] = [
     startingPrice: 849,
     description: "Festive & Wedding Suits",
     accentColor: "#FDF4FF",
-    image: "/images/stitch/image_6.png",
+    image: "/images/stitch/image_6.webp",
   },
   {
     id: "under-999",
@@ -95,6 +95,6 @@ export const CATEGORIES: CategoryItem[] = [
     badge: "HOT DEALS",
     description: "Best Budget Picks",
     accentColor: "#FEF2F2",
-    image: "/images/stitch/image_7.png",
+    image: "/images/stitch/image_7.webp",
   },
 ];

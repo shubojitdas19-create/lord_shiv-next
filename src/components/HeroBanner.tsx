@@ -83,7 +83,7 @@ export function HeroBanner() {
           <div className="relative rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-lg p-2.5 sm:p-3">
             <div className="relative aspect-[16/10] sm:aspect-[16/9] rounded-xl overflow-hidden bg-slate-100">
               <img
-                src="/images/stitch/image_1.png"
+                src="/images/stitch/image_1.webp"
                 alt="Lord Shiv Collection men, women, and kids festive fashion"
                 className="w-full h-full object-cover"
               />
