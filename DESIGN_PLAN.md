@@ -72,4 +72,7 @@
 - `docs/steps/step-5.md` — Build Product Card Component & Trending Best Sellers Grid
 - `docs/steps/step-6.md` — Build Mapped YouTube/Instagram/Facebook Social Feed with Custom Lead Thumbnails & Video Modal
 - `docs/steps/step-7.md` — Build Budget Deals, Trust Badges, Dwarka Store Card & Footer
-- `docs/steps/step-8.md` — Build `/shop`, `/product/[slug]`, `/checkout` + Cart Drawer, and `/contact`
+- `docs/steps/step-8.md` — Build `/shop` (Catalog with Category/Budget Pills, Search, Sort & Mobile Filter Sheet)
+- `docs/steps/step-9.md` — Build `/product/[slug]` (Gallery, Size Selector, Sticky Dual WhatsApp + Bag Bar)
+- `docs/steps/step-10.md` — Build Slide-Over `CartDrawer` & 1-Page `/checkout` (COD/UPI, No Login)
+- `docs/steps/step-11.md` — Build `/contact` (Dwarka Sec-1 Showroom, Call/WhatsApp, Socials) & Policy Modals
