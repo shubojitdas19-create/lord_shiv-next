@@ -14,7 +14,7 @@ export function TrendingProducts() {
             Trending &amp; Best Sellers
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Wholesale rates • Free Delivery &amp; COD Available
+            Wholesale rates • Cash on Delivery (COD) Available
           </p>
         </div>
         <Link

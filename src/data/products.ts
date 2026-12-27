@@ -159,7 +159,7 @@ export const PRODUCTS: Product[] = [
     price: 549,
     mrp: 799,
     sizes: ["S", "M", "L", "XL"],
-    badge: "FREE SHIPPING",
+    badge: "WINTER DEAL",
     fabric: "Heavy 320 GSM Fleece",
     description:
       "Warm, soft-brushed fleece winter wear with cozy lining and snug ribbed cuffs for chilly mornings.",

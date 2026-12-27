@@ -36,7 +36,7 @@ function ShopContent() {
 
   const [activePill, setActivePill] = useState<string>(defaultTab);
   const [searchQuery, setSearchQuery] = useState<string>(initialQ);
-  const [sortBy, setSortBy] = useState<"popular" | "low" | "high">("popular");
+  const [sortBy, setSortBy] = useState<"popular" | "combo" | "sale" | "low" | "high">("popular");
   const [selectedSize, setSelectedSize] = useState<string>("all");
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
 
@@ -65,7 +65,19 @@ function ShopContent() {
       );
     }
 
-    if (sortBy === "low") {
+    if (sortBy === "combo") {
+      list = list.filter(
+        (p) =>
+          p.name.toLowerCase().includes("combo") ||
+          p.name.toLowerCase().includes("2-piece") ||
+          p.name.toLowerCase().includes("set") ||
+          (p.badge && p.badge.toLowerCase().includes("combo"))
+      );
+    } else if (sortBy === "sale") {
+      list = list
+        .filter((p) => p.mrp > p.price || (p.badge && (p.badge.includes("%") || p.badge.includes("LOOT"))))
+        .sort((a, b) => (b.mrp - b.price) / b.mrp - (a.mrp - a.price) / a.mrp);
+    } else if (sortBy === "low") {
       list.sort((a, b) => a.price - b.price);
     } else if (sortBy === "high") {
       list.sort((a, b) => b.price - a.price);
@@ -141,11 +153,15 @@ function ShopContent() {
 
           <select
             value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as "popular" | "low" | "high")}
+            onChange={(e) =>
+              setSortBy(e.target.value as "popular" | "combo" | "sale" | "low" | "high")
+            }
             aria-label="Sort products"
             className="h-11 px-3.5 py-2 leading-normal rounded-xl border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-bold focus:outline-none focus:border-amber-600 cursor-pointer"
           >
             <option value="popular">Sort: Popular</option>
+            <option value="combo">Sort: Combo Deals</option>
+            <option value="sale">Sort: On Sale</option>
             <option value="low">Price: Low to High</option>
             <option value="high">Price: High to Low</option>
           </select>
@@ -172,7 +188,7 @@ function ShopContent() {
                 className="inline-flex items-center gap-2 px-5 h-11 rounded-xl bg-[#25D366] text-white text-sm font-bold hover:bg-[#20bd5a] transition"
               >
                 <WhatsAppIcon className="w-4 h-4" />
-                <span>Ask on WhatsApp (9649055361)</span>
+                <span>Ask on WhatsApp (9311921785)</span>
               </a>
               <button
                 type="button"

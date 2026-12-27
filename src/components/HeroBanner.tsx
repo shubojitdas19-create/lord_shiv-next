@@ -25,7 +25,7 @@ export function HeroBanner() {
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 text-xs font-bold">
               <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
-              LIVE 10:30 AM • 3 PM • 6 PM
+              LIVE 11:00 AM • 3 PM • 6 PM
             </span>
           </div>
 
@@ -47,7 +47,7 @@ export function HeroBanner() {
             </span>
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-              Free Shipping All India
+              Pan-India Delivery
             </span>
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />

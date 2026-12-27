@@ -36,7 +36,7 @@ export function PolicyModal({
                 {topic === "shipping" && (
                   <>
                     <Truck className="w-5 h-5 text-amber-600" />
-                    <span>Free All-India Shipping Policy</span>
+                    <span>Pan-India Delivery &amp; COD Policy</span>
                   </>
                 )}
                 {topic === "exchange" && (
@@ -65,7 +65,7 @@ export function PolicyModal({
               {topic === "shipping" && (
                 <>
                   <p>
-                    <strong>Free Delivery All India:</strong> All orders placed on Lord Shiv Collection qualify for free standard shipping with zero hidden fees.
+                    <strong>Pan-India Delivery &amp; COD Available:</strong> Orders are delivered across India. Cash on Delivery (COD) is available with a flat ₹100 COD charge (waived on prepaid UPI orders).
                   </p>
                   <p>
                     <strong>Fast Dispatch:</strong> Orders are packed daily at our Dwarka Sector 1, New Delhi showroom and dispatched within 24–48 hours with tracking proof shared on WhatsApp.
@@ -75,7 +75,7 @@ export function PolicyModal({
               {topic === "exchange" && (
                 <>
                   <p>
-                    <strong>Simple 7-Day Size &amp; Defect Exchange:</strong> If you receive a damaged item or need a different size, simply send an unboxing video/photo on WhatsApp (`9649055361`) within 7 days of delivery.
+                    <strong>Simple 7-Day Size &amp; Defect Exchange:</strong> If you receive a damaged item or need a different size, simply send an unboxing video/photo on WhatsApp (`9311921785`) within 7 days of delivery.
                   </p>
                   <p>
                     Items must be unused, unwashed, and have original tags intact.

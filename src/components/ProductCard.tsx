@@ -75,7 +75,7 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
 
           <p className="text-[11px] font-semibold text-emerald-700 mt-0.5">
-            Free Delivery • COD
+            COD Available
           </p>
 
           {/* Interactive Quick Size Picker */}

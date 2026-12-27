@@ -20,7 +20,7 @@ export const SOCIAL_FEED: SocialMediaPost[] = [
     platform: "youtube",
     format: "live",
     title: "Today's Live Store Haul — Ladies Suits & Kurtis",
-    offerTag: "LIVE DAILY 10:30 AM • SUITS FROM ₹499",
+    offerTag: "LIVE DAILY 11:00 AM • SUITS FROM ₹499",
     timingOrDate: "YouTube Live (@lordshivcollection515)",
     url: "https://www.youtube.com/watch?v=MWUcziUOZdY",
     embedUrl: "https://www.youtube.com/embed/MWUcziUOZdY?autoplay=1&rel=0",

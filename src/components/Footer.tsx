@@ -30,7 +30,7 @@ export function Footer() {
               </div>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
-              {STORE_INFO.tagline}. Wholesale &amp; retail fashion for Men, Women &amp; Kids with Free Shipping &amp; COD all over India.
+              {STORE_INFO.tagline}. Wholesale &amp; retail fashion for Men, Women &amp; Kids with Pan-India Delivery &amp; COD Available.
             </p>
           </div>
 
@@ -75,7 +75,7 @@ export function Footer() {
                   onClick={() => setPolicy("shipping")}
                   className="hover:text-amber-400 transition"
                 >
-                  Free Shipping Policy
+                  Delivery &amp; COD Policy
                 </button>
               </li>
               <li>

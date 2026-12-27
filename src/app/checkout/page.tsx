@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Banknote, CheckCircle2, Smartphone, ShieldCheck, ArrowLeft } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { getWhatsAppUrl } from "@/data/store";
+import { STORE_INFO, getWhatsAppUrl } from "@/data/store";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 export default function CheckoutPage() {
@@ -18,6 +18,9 @@ export default function CheckoutPage() {
   const [payment, setPayment] = useState<"cod" | "upi">("cod");
   const [confirmedOrderId, setConfirmedOrderId] = useState<string | null>(null);
   const [confirmedSummary, setConfirmedSummary] = useState<string>("");
+
+  const codFee = payment === "cod" ? STORE_INFO.codCharge : 0;
+  const totalPayable = subtotal + codFee;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -39,8 +42,10 @@ export default function CheckoutPage() {
         : "• Direct Store Order";
 
     const summary = `New Order *${orderId}*\nName: ${name}\nMobile: ${phone}\nAddress: ${address}, ${city} - ${pincode}\nPayment: ${
-      payment === "cod" ? "Cash on Delivery (COD)" : "UPI / Online"
-    }\n\nItems:\n${itemLines}\nTotal: ₹${subtotal}`;
+      payment === "cod"
+        ? `Cash on Delivery (COD) (+₹${STORE_INFO.codCharge} COD charge)`
+        : "UPI / Online"
+    }\n\nItems:\n${itemLines}\nSubtotal: ₹${subtotal}\nCOD Charges: ₹${codFee}\nTotal Payable: ₹${totalPayable}`;
 
     setConfirmedSummary(summary);
     setConfirmedOrderId(orderId);
@@ -201,12 +206,15 @@ export default function CheckoutPage() {
                 className="mt-1 accent-emerald-600"
               />
               <div className="flex-1">
-                <div className="flex items-center gap-2 font-bold text-sm text-slate-900">
-                  <Banknote className="w-4 h-4 text-emerald-600" />
-                  <span>Cash on Delivery (COD)</span>
+                <div className="flex items-center justify-between gap-2 font-bold text-sm text-slate-900">
+                  <div className="flex items-center gap-2">
+                    <Banknote className="w-4 h-4 text-emerald-600" />
+                    <span>Cash on Delivery (COD)</span>
+                  </div>
+                  <span className="text-xs font-extrabold text-amber-700">+₹{STORE_INFO.codCharge} COD</span>
                 </div>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  Pay cash safely when your parcel arrives at your doorstep.
+                  COD Available • ₹{STORE_INFO.codCharge} COD charge applies when parcel arrives.
                 </p>
               </div>
             </label>
@@ -226,9 +234,12 @@ export default function CheckoutPage() {
                 className="mt-1 accent-amber-600"
               />
               <div className="flex-1">
-                <div className="flex items-center gap-2 font-bold text-sm text-slate-900">
-                  <Smartphone className="w-4 h-4 text-amber-600" />
-                  <span>UPI / Online Payment</span>
+                <div className="flex items-center justify-between gap-2 font-bold text-sm text-slate-900">
+                  <div className="flex items-center gap-2">
+                    <Smartphone className="w-4 h-4 text-amber-600" />
+                    <span>UPI / Online Payment</span>
+                  </div>
+                  <span className="text-xs font-extrabold text-emerald-700">₹0 COD Fee</span>
                 </div>
                 <p className="text-xs text-slate-600 mt-0.5">
                   GPay, PhonePe, Paytm — we&apos;ll send our verified store QR on WhatsApp.
@@ -241,7 +252,7 @@ export default function CheckoutPage() {
             type="submit"
             className="w-full h-12 rounded-xl bg-slate-900 text-white text-sm font-extrabold shadow-md hover:bg-slate-800 active:scale-[0.99] transition"
           >
-            Confirm Order • ₹{subtotal.toLocaleString("en-IN")}
+            Confirm Order • ₹{totalPayable.toLocaleString("en-IN")}
           </button>
         </form>
 
@@ -290,12 +301,24 @@ export default function CheckoutPage() {
 
             <div className="border-t border-slate-200 pt-3 space-y-2 text-sm">
               <div className="flex justify-between text-slate-600">
-                <span>All-India Shipping</span>
-                <span className="font-bold text-emerald-700">FREE</span>
+                <span>Items Subtotal</span>
+                <span className="font-semibold text-slate-900 tabular-nums">
+                  ₹{subtotal.toLocaleString("en-IN")}
+                </span>
               </div>
-              <div className="flex justify-between font-heading font-extrabold text-lg text-slate-900">
+              <div className="flex justify-between text-slate-600">
+                <span>COD Available</span>
+                <span className="font-bold text-emerald-700">Yes</span>
+              </div>
+              <div className="flex justify-between text-slate-600">
+                <span>COD Charges</span>
+                <span className="font-bold text-slate-900 tabular-nums">
+                  {codFee > 0 ? `₹${codFee}` : "₹0 (UPI)"}
+                </span>
+              </div>
+              <div className="flex justify-between font-heading font-extrabold text-lg text-slate-900 pt-1 border-t border-slate-100">
                 <span>Total Payable</span>
-                <span className="tabular-nums">₹{subtotal.toLocaleString("en-IN")}</span>
+                <span className="tabular-nums">₹{totalPayable.toLocaleString("en-IN")}</span>
               </div>
             </div>
 

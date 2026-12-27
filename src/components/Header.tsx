@@ -30,20 +30,20 @@ export function Header() {
         {/* Top Announcement Ticker */}
         <div className="bg-slate-900 text-amber-300 text-[11px] sm:text-xs font-medium py-1.5 overflow-hidden">
           <div className="hidden md:flex items-center justify-center gap-6 px-4">
-            <span>FREE SHIPPING ALL INDIA</span>
+            <span>PAN-INDIA DELIVERY</span>
             <span className="text-slate-600">•</span>
             <span>CASH ON DELIVERY (COD) AVAILABLE</span>
             <span className="text-slate-600">•</span>
-            <span>DAILY LIVE SALE: 10:30 AM, 3:00 PM &amp; 6:00 PM</span>
+            <span>DAILY LIVE SALE: 11:00 AM, 3:00 PM &amp; 6:00 PM</span>
             <span className="text-slate-600">•</span>
             <span>DWARKA SEC-1, DELHI</span>
           </div>
           <div className="md:hidden whitespace-nowrap flex animate-ticker w-max">
             <span className="px-4">
-              FREE SHIPPING ALL INDIA • COD AVAILABLE • LIVE: 10:30 AM, 3:00 PM &amp; 6:00 PM • DWARKA SEC-1, DELHI
+              PAN-INDIA DELIVERY • COD AVAILABLE • LIVE: 11:00 AM, 3:00 PM &amp; 6:00 PM • DWARKA SEC-1, DELHI
             </span>
             <span className="px-4" aria-hidden="true">
-              FREE SHIPPING ALL INDIA • COD AVAILABLE • LIVE: 10:30 AM, 3:00 PM &amp; 6:00 PM • DWARKA SEC-1, DELHI
+              PAN-INDIA DELIVERY • COD AVAILABLE • LIVE: 11:00 AM, 3:00 PM &amp; 6:00 PM • DWARKA SEC-1, DELHI
             </span>
           </div>
         </div>
@@ -232,7 +232,7 @@ export function Header() {
                     Open 9 AM – 10 PM
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-bold">
-                    Free COD
+                    COD Available
                   </span>
                 </div>
               </div>

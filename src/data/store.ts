@@ -1,24 +1,25 @@
 export const STORE_INFO = {
   name: "Lord Shiv Collection",
   tagline: "Sabse Saste Fashion Deals — Men, Women & Kids",
-  subTagline: "Wholesale & Retail • Free Shipping All India • Cash on Delivery Available",
+  subTagline: "Wholesale & Retail • Pan-India Delivery • Cash on Delivery Available",
   address: "RZD-79, Mahaveer Vihar, Dwarka Sector 1, New Delhi - 110045",
   shortAddress: "Dwarka Sec-1, New Delhi",
   hours: "09:00 AM – 10:00 PM (Open All Days)",
   email: "LordShivcollection@gmail.com",
   phones: {
-    primaryWhatsapp: "919649055361",
-    displayPrimary: "9649055361",
+    primaryWhatsapp: "919311921785",
+    displayPrimary: "9311921785",
     secondaryWhatsapp: "919205935924",
     displaySecondary: "9205935924",
     callNumber: "9311921785",
   },
+  codCharge: 100,
   social: {
     youtube: "https://www.youtube.com/@lordshivcollection515",
     instagram: "https://www.instagram.com/lord_shiv_collection_/",
     facebook: "https://www.facebook.com/share/1cokv819Zb/",
   },
-  liveTimings: ["10:30 AM", "3:00 PM", "6:00 PM"],
+  liveTimings: ["11:00 AM", "3:00 PM", "6:00 PM"],
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=RZD-79+Mahaveer+Vihar+Dwarka+Sector+1+New+Delhi+110045",
 } as const;

@@ -121,11 +121,11 @@ export function ProductDetailView({
             <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-2 text-xs sm:text-sm font-semibold text-emerald-900">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Cash on Delivery (COD) Available All India</span>
+                <span>Cash on Delivery (COD) Available (₹100 COD charge)</span>
               </div>
               <div className="flex items-center gap-2">
                 <Truck className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Free Shipping • Zero Hidden Delivery Charges</span>
+                <span>Pan-India Delivery • Dispatched in 24–48 hrs</span>
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -229,7 +229,7 @@ export function ProductDetailView({
                 )}
                 {activeTab === "delivery" && (
                   <p>
-                    Free shipping across India. Dispatched within 24–48 hours from Dwarka Sector 1, New Delhi with tracking proof. 7-day easy size/defect exchange available.
+                    Pan-India delivery available. Dispatched within 24–48 hours from Dwarka Sector 1, New Delhi with tracking proof. COD available (₹100 COD charge). 7-day easy size/defect exchange available.
                   </p>
                 )}
               </div>

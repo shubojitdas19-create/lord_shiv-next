@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | Lord Shiv Collection",
   },
   description:
-    "Shop trendy Ladies Suits, Kurtis, Men's Coat Pant, T-Shirts & Kids Party Wear starting at ₹99 from Dwarka Sector 1, New Delhi. Free Shipping All India & Cash on Delivery (COD) Available.",
+    "Shop trendy Ladies Suits, Kurtis, Men's Coat Pant, T-Shirts & Kids Party Wear starting at ₹99 from Dwarka Sector 1, New Delhi. Cash on Delivery (COD) Available.",
   keywords: [
     "Lord Shiv Collection",
     "Dwarka Sector 1 clothing store",
@@ -48,13 +48,13 @@ export const metadata: Metadata = {
     siteName: "Lord Shiv Collection",
     title: "Lord Shiv Collection | Sabse Saste Fashion Deals — Men, Women & Kids",
     description:
-      "Direct Delhi wholesale & retail fashion starting at ₹99. Ladies Suits, Kurtis, Coat Pant & Kids Wear • Free Shipping & Cash on Delivery.",
+      "Direct Delhi wholesale & retail fashion starting at ₹99. Ladies Suits, Kurtis, Coat Pant & Kids Wear • Pan-India Delivery & Cash on Delivery Available.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Lord Shiv Collection | Sabse Saste Fashion Deals",
     description:
-      "Men, Women & Kids fashion starting at ₹99 • Free Shipping & COD All India • Daily Live Sale 10:30 AM, 3 PM & 6 PM.",
+      "Men, Women & Kids fashion starting at ₹99 • COD Available All India • Daily Live Sale 11:00 AM, 3 PM & 6 PM.",
   },
 };
 

@@ -69,7 +69,7 @@ export default async function OpenGraphImage() {
               fontWeight: 800,
             }}
           >
-            <span>LIVE DAILY: 10:30 AM • 3 PM • 6 PM</span>
+            <span>LIVE DAILY: 11:00 AM • 3 PM • 6 PM</span>
           </div>
         </div>
 
@@ -146,9 +146,9 @@ export default async function OpenGraphImage() {
           }}
         >
           <span style={{ color: "#15803D" }}>Cash on Delivery (COD)</span>
-          <span style={{ color: "#15803D" }}>Free Shipping All India</span>
+          <span style={{ color: "#15803D" }}>Pan-India Delivery</span>
           <span style={{ background: "#25D366", color: "#FFFFFF", padding: "10px 22px", borderRadius: "14px" }}>
-            WhatsApp: 9649055361
+            WhatsApp: 9311921785
           </span>
         </div>
       </div>

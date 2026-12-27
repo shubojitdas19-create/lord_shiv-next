@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBag, Trash2, Truck, X, ArrowRight } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { getWhatsAppUrl } from "@/data/store";
+import { STORE_INFO, getWhatsAppUrl } from "@/data/store";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function CartDrawer() {
@@ -17,7 +17,7 @@ export function CartDrawer() {
     .join("\n");
 
   const whatsappHref = getWhatsAppUrl(
-    `Hi Lord Shiv Collection! I want to order these items:\n${whatsappSummary}\nTotal: ₹${subtotal} (COD / Free Shipping)`
+    `Hi Lord Shiv Collection! I want to order these items:\n${whatsappSummary}\nSubtotal: ₹${subtotal} (COD Available • ₹${STORE_INFO.codCharge} COD charge)`
   );
 
   return (
@@ -57,10 +57,10 @@ export function CartDrawer() {
               </button>
             </div>
 
-            {/* Free Delivery Banner */}
+            {/* COD Notice Banner */}
             <div className="bg-emerald-50 border-b border-emerald-200 px-5 py-2.5 flex items-center gap-2 text-xs font-semibold text-emerald-800">
               <Truck className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>You qualify for FREE All-India Delivery &amp; Cash on Delivery!</span>
+              <span>Cash on Delivery (COD) Available • ₹{STORE_INFO.codCharge} COD fee (₹0 on UPI)</span>
             </div>
 
             {/* Items */}
@@ -157,8 +157,8 @@ export function CartDrawer() {
             {items.length > 0 && (
               <div className="p-5 border-t border-slate-200 bg-white space-y-3">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-slate-600 font-medium">Delivery (All India)</span>
-                  <span className="text-emerald-700 font-bold">FREE</span>
+                  <span className="text-slate-600 font-medium">Cash on Delivery</span>
+                  <span className="text-emerald-700 font-bold">COD Available (₹{STORE_INFO.codCharge})</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="font-heading font-bold text-base text-slate-900">

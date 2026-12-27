@@ -8,9 +8,9 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 
 function getCountdownToNextLive(): string {
   const now = new Date();
-  // Daily shows at 10:30, 15:00, 18:00 local time
+  // Daily shows at 11:00, 15:00, 18:00 local time
   const slots = [
-    { h: 10, m: 30 },
+    { h: 11, m: 0 },
     { h: 15, m: 0 },
     { h: 18, m: 0 },
   ];
@@ -28,7 +28,7 @@ function getCountdownToNextLive(): string {
   if (!nextShow) {
     nextShow = new Date(now);
     nextShow.setDate(now.getDate() + 1);
-    nextShow.setHours(10, 30, 0, 0);
+    nextShow.setHours(11, 0, 0, 0);
   }
 
   const diff = Math.max(0, nextShow.getTime() - now.getTime());

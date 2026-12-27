@@ -20,7 +20,7 @@ const REVIEWS = [
   {
     name: "Sunita Verma",
     city: "Dwarka, Delhi",
-    text: "Ordered 2 embroidered suit sets from the 10:30 AM Live. Same fabric & embroidery as shown on camera. Got parcel in 2 days!",
+    text: "Ordered 2 embroidered suit sets from the 11:00 AM Live. Same fabric & embroidery as shown on camera. Got parcel in 2 days!",
     item: "Embroidered Suit Set",
   },
   {
@@ -132,16 +132,16 @@ export function BudgetAndTrustSection() {
           {[
             {
               icon: Banknote,
-              tag: "Safe Pay",
+              tag: "₹100 COD",
               title: "Cash on Delivery",
-              desc: "Pay safely in cash when your parcel arrives",
+              desc: "COD Available (₹100 COD charge) • ₹0 extra on UPI",
               color: "text-emerald-600 bg-emerald-50",
             },
             {
               icon: Truck,
-              tag: "Zero Fee",
-              title: "Free All-India Delivery",
-              desc: "No hidden shipping fee on any order",
+              tag: "All India",
+              title: "Pan-India Delivery",
+              desc: "Fast doorstep delivery across India with tracking",
               color: "text-amber-600 bg-amber-50",
             },
             {
