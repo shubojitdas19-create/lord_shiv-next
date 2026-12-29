@@ -6,6 +6,7 @@ import type { Product } from "@/data/products";
 export interface CartItem {
   product: Product;
   size: string;
+  variantId?: string;
   quantity: number;
 }
 
@@ -31,15 +32,18 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        setItems(JSON.parse(saved));
+    const id = setTimeout(() => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          setItems(JSON.parse(saved));
+        }
+      } catch {
+        // ignore storage errors
       }
-    } catch {
-      // ignore storage errors
-    }
-    setHydrated(true);
+      setHydrated(true);
+    }, 0);
+    return () => clearTimeout(id);
   }, []);
 
   useEffect(() => {
@@ -52,7 +56,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [items, hydrated]);
 
   const addToCart = (product: Product, size?: string, quantity = 1) => {
+    if (!product.inStock) return;
     const chosenSize = size || product.sizes[0] || "Free Size";
+    const matchedVariant = product.variants?.find(
+      (v) => v.title === chosenSize
+    );
+    if (matchedVariant && matchedVariant.stockQuantity <= 0) return;
+
     setItems((prev) => {
       const existing = prev.find(
         (i) => i.product.id === product.id && i.size === chosenSize
@@ -60,11 +70,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       if (existing) {
         return prev.map((i) =>
           i.product.id === product.id && i.size === chosenSize
-            ? { ...i, quantity: i.quantity + quantity }
+            ? { ...i, quantity: i.quantity + quantity, variantId: matchedVariant?.id ?? i.variantId }
             : i
         );
       }
-      return [...prev, { product, size: chosenSize, quantity }];
+      return [
+        ...prev,
+        { product, size: chosenSize, variantId: matchedVariant?.id, quantity },
+      ];
     });
     setIsCartOpen(true);
   };

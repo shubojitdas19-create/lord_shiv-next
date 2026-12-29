@@ -2,10 +2,10 @@
 
 import React from "react";
 import Link from "next/link";
-import { PRODUCTS } from "@/data/products";
+import { PRODUCTS, type Product } from "@/data/products";
 import { ProductCard } from "./ProductCard";
 
-export function TrendingProducts() {
+export function TrendingProducts({ products = PRODUCTS }: { products?: Product[] }) {
   return (
     <section id="trending" className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
       <div className="flex items-end justify-between mb-4">
@@ -26,7 +26,7 @@ export function TrendingProducts() {
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
-        {PRODUCTS.map((product) => (
+        {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
       </div>

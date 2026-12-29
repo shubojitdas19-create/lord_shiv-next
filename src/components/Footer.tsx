@@ -70,31 +70,24 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <button
-                  type="button"
-                  onClick={() => setPolicy("shipping")}
-                  className="hover:text-amber-400 transition"
-                >
-                  Delivery &amp; COD Policy
-                </button>
+                <Link href="/shipping-policy" className="hover:text-amber-400 transition">
+                  Shipping &amp; COD Policy
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => setPolicy("exchange")}
-                  className="hover:text-amber-400 transition"
-                >
-                  7-Day Exchange Policy
-                </button>
+                <Link href="/refund-policy" className="hover:text-amber-400 transition">
+                  Return &amp; Refund Policy
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => setPolicy("privacy")}
-                  className="hover:text-amber-400 transition"
-                >
+                <Link href="/privacy-policy" className="hover:text-amber-400 transition">
                   Privacy Policy
-                </button>
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-amber-400 transition">
+                  Terms &amp; Conditions
+                </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-amber-400 transition">

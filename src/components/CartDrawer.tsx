@@ -1,26 +1,21 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBag, Trash2, Truck, X, ArrowRight } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { STORE_INFO, getWhatsAppUrl } from "@/data/store";
+import { STORE_INFO } from "@/data/store";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { WhatsAppOrderModal } from "./WhatsAppOrderModal";
 
 export function CartDrawer() {
   const { items, isCartOpen, closeCart, updateQuantity, removeFromCart, subtotal, totalCount } =
     useCart();
-
-  const whatsappSummary = items
-    .map((i) => `• ${i.product.name} (Size: ${i.size}) x${i.quantity} = ₹${i.product.price * i.quantity}`)
-    .join("\n");
-
-  const whatsappHref = getWhatsAppUrl(
-    `Hi Lord Shiv Collection! I want to order these items:\n${whatsappSummary}\nSubtotal: ₹${subtotal} (COD Available • ₹${STORE_INFO.codCharge} COD charge)`
-  );
+  const [waOpen, setWaOpen] = useState(false);
 
   return (
+    <>
     <AnimatePresence>
       {isCartOpen && (
         <>
@@ -176,20 +171,31 @@ export function CartDrawer() {
                   <span>Proceed to 1-Page Checkout</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => setWaOpen(true)}
                   className="w-full h-11 rounded-xl bg-[#25D366] text-white text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#20bd5a] transition"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
                   <span>Or Order Full Bag on WhatsApp</span>
-                </a>
+                </button>
               </div>
             )}
           </motion.aside>
         </>
       )}
     </AnimatePresence>
+    <WhatsAppOrderModal
+      open={waOpen}
+      onClose={() => setWaOpen(false)}
+      items={items.map((i) => ({
+        name: i.product.name,
+        slug: i.product.slug,
+        size: i.size,
+        quantity: i.quantity,
+        price: i.product.price,
+      }))}
+    />
+    </>
   );
 }

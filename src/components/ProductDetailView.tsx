@@ -5,10 +5,10 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Ruler, ShieldCheck, ShoppingBag, Truck, X } from "lucide-react";
 import type { Product } from "@/data/products";
-import { getWhatsAppUrl } from "@/data/store";
 import { useCart } from "@/context/CartContext";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { ProductCard } from "./ProductCard";
+import { WhatsAppOrderModal } from "./WhatsAppOrderModal";
 
 export function ProductDetailView({
   product,
@@ -22,13 +22,10 @@ export function ProductDetailView({
   const [selectedSize, setSelectedSize] = useState(product.sizes[0] || "Free Size");
   const [activeTab, setActiveTab] = useState<"fabric" | "size" | "delivery">("fabric");
   const [sizeModalOpen, setSizeModalOpen] = useState(false);
+  const [waModalOpen, setWaModalOpen] = useState(false);
 
   const savings = Math.max(0, product.mrp - product.price);
   const discountPct = Math.round((savings / product.mrp) * 100);
-
-  const whatsappOrderUrl = getWhatsAppUrl(
-    `Hi Lord Shiv Collection! I want to order:\n*${product.name}*\nSize: ${selectedSize}\nPrice: ₹${product.price}\nPlease confirm COD / delivery.`
-  );
 
   return (
     <div className="pb-28 md:pb-14">
@@ -169,23 +166,24 @@ export function ProductDetailView({
 
             {/* Desktop Dual Action Buttons */}
             <div className="hidden md:flex gap-3 pt-2">
-              <a
-                href={whatsappOrderUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 h-12 rounded-xl bg-[#25D366] text-white text-sm font-extrabold flex items-center justify-center gap-2 shadow-sm hover:bg-[#20bd5a] transition"
+              <button
+                type="button"
+                disabled={!product.inStock}
+                onClick={() => setWaModalOpen(true)}
+                className="flex-1 h-12 rounded-xl bg-[#25D366] text-white text-sm font-extrabold flex items-center justify-center gap-2 shadow-sm hover:bg-[#20bd5a] transition disabled:opacity-50"
               >
                 <WhatsAppIcon className="w-5 h-5" />
                 <span>Order on WhatsApp</span>
-              </a>
+              </button>
               <motion.button
                 whileTap={{ scale: 0.98 }}
                 type="button"
+                disabled={!product.inStock}
                 onClick={() => addToCart(product, selectedSize)}
-                className="flex-1 h-12 rounded-xl bg-slate-900 text-white text-sm font-extrabold flex items-center justify-center gap-2 shadow-sm hover:bg-slate-800 transition"
+                className="flex-1 h-12 rounded-xl bg-slate-900 text-white text-sm font-extrabold flex items-center justify-center gap-2 shadow-sm hover:bg-slate-800 transition disabled:opacity-50"
               >
                 <ShoppingBag className="w-5 h-5" />
-                <span>Add to Bag</span>
+                <span>{product.inStock ? "Add to Bag" : "Out of Stock"}</span>
               </motion.button>
             </div>
 
@@ -254,24 +252,39 @@ export function ProductDetailView({
 
       {/* Mobile Sticky Dual Action Bar (above MobileBottomNav) */}
       <div className="md:hidden fixed bottom-16 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2.5 flex gap-2.5 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
-        <a
-          href={whatsappOrderUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex-1 h-11 rounded-xl bg-[#25D366] text-white text-xs font-extrabold flex items-center justify-center gap-1.5"
+        <button
+          type="button"
+          disabled={!product.inStock}
+          onClick={() => setWaModalOpen(true)}
+          className="flex-1 h-11 rounded-xl bg-[#25D366] text-white text-xs font-extrabold flex items-center justify-center gap-1.5 disabled:opacity-50"
         >
           <WhatsAppIcon className="w-4 h-4" />
           <span>Order on WhatsApp</span>
-        </a>
+        </button>
         <button
           type="button"
+          disabled={!product.inStock}
           onClick={() => addToCart(product, selectedSize)}
-          className="flex-1 h-11 rounded-xl bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center gap-1.5"
+          className="flex-1 h-11 rounded-xl bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 disabled:opacity-50"
         >
           <ShoppingBag className="w-4 h-4" />
-          <span>Add to Bag</span>
+          <span>{product.inStock ? "Add to Bag" : "Out of Stock"}</span>
         </button>
       </div>
+
+      <WhatsAppOrderModal
+        open={waModalOpen}
+        onClose={() => setWaModalOpen(false)}
+        items={[
+          {
+            name: product.name,
+            slug: product.slug,
+            size: selectedSize,
+            quantity: 1,
+            price: product.price,
+          },
+        ]}
+      />
 
       {/* Size Guide Modal */}
       <AnimatePresence>

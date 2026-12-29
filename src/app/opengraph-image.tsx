@@ -84,6 +84,7 @@ export default async function OpenGraphImage() {
         >
           <img
             src={logoBase64}
+            alt="Lord Shiv Collection"
             width={230}
             height={230}
             style={{

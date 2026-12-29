@@ -43,11 +43,16 @@ export function LiveSaleBanner() {
   const [countdown, setCountdown] = useState("01:45:00");
 
   useEffect(() => {
-    setCountdown(getCountdownToNextLive());
+    const syncId = setTimeout(() => {
+      setCountdown(getCountdownToNextLive());
+    }, 0);
     const id = setInterval(() => {
       setCountdown(getCountdownToNextLive());
     }, 1000);
-    return () => clearInterval(id);
+    return () => {
+      clearTimeout(syncId);
+      clearInterval(id);
+    };
   }, []);
 
   return (

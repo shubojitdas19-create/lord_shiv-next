@@ -5,18 +5,15 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Heart } from "lucide-react";
 import type { Product } from "@/data/products";
-import { getWhatsAppUrl } from "@/data/store";
 import { useCart } from "@/context/CartContext";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { WhatsAppOrderModal } from "./WhatsAppOrderModal";
 
 export function ProductCard({ product }: { product: Product }) {
   const { addToCart } = useCart();
   const [selectedSize, setSelectedSize] = useState(product.sizes[0] || "Free Size");
   const [liked, setLiked] = useState(false);
-
-  const whatsappHref = getWhatsAppUrl(
-    `Hi Lord Shiv Collection! I want to order:\n*${product.name}*\nSize: ${selectedSize}\nPrice: ₹${product.price}`
-  );
+  const [waOpen, setWaOpen] = useState(false);
 
   return (
     <motion.article
@@ -102,23 +99,38 @@ export function ProductCard({ product }: { product: Product }) {
           <motion.button
             whileTap={{ scale: 0.96 }}
             type="button"
+            disabled={!product.inStock}
             onClick={() => addToCart(product, selectedSize)}
-            className="flex-1 h-10 sm:h-11 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold hover:bg-slate-800 transition"
+            className="flex-1 h-10 sm:h-11 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold hover:bg-slate-800 transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Add ({selectedSize})
+            {product.inStock ? `Add (${selectedSize})` : "Out of Stock"}
           </motion.button>
-          <motion.a
+          <motion.button
             whileTap={{ scale: 0.94 }}
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
+            type="button"
+            disabled={!product.inStock}
+            onClick={() => setWaOpen(true)}
             aria-label={`Order ${product.name} on WhatsApp`}
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0 hover:bg-[#20bd5a] transition shadow-xs"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0 hover:bg-[#20bd5a] transition shadow-xs disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <WhatsAppIcon className="w-5 h-5" />
-          </motion.a>
+          </motion.button>
         </div>
       </div>
+
+      <WhatsAppOrderModal
+        open={waOpen}
+        onClose={() => setWaOpen(false)}
+        items={[
+          {
+            name: product.name,
+            slug: product.slug,
+            size: selectedSize,
+            quantity: 1,
+            price: product.price,
+          },
+        ]}
+      />
     </motion.article>
   );
 }

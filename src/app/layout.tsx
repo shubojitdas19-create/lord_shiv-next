@@ -20,25 +20,41 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://lordshivcollection.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.lordshivcollection.in";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Lord Shiv Collection | Sabse Saste Fashion Deals — Men, Women & Kids",
+    default:
+      "Sabse Saste Ladies Suits, Men Coat Pant & Kids Wear Online COD | Lord Shiv Collection",
     template: "%s | Lord Shiv Collection",
   },
   description:
-    "Shop trendy Ladies Suits, Kurtis, Men's Coat Pant, T-Shirts & Kids Party Wear starting at ₹99 from Dwarka Sector 1, New Delhi. Cash on Delivery (COD) Available.",
+    "Buy Ladies Cotton Suits, Pakistani Party Wear, Men's Coat Pant, T-Shirts & Kids Gowns starting at ₹99. Direct Delhi wholesale & retail from Dwarka Sector 1 with Pan-India Delivery & Cash on Delivery (COD).",
   keywords: [
-    "Lord Shiv Collection",
+    "ladies suit wholesale Delhi",
+    "saste ladies suit online COD",
+    "cotton suit with dupatta under 700",
+    "men coat pant under 1500 Delhi",
+    "kids party wear gown online India",
+    "winter pashmina suit with shawl",
     "Dwarka Sector 1 clothing store",
-    "Ladies suits wholesale Delhi",
-    "Sabse Saste Fashion Deals",
-    "Men coat pant Delhi",
-    "Kids party wear gown",
-    "COD ethnic wear India",
+    "wholesale ethnic wear India",
+    "Lord Shiv Collection",
   ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   authors: [{ name: "Lord Shiv Collection" }],
   creator: "Lord Shiv Collection",
   openGraph: {
@@ -46,13 +62,14 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteUrl,
     siteName: "Lord Shiv Collection",
-    title: "Lord Shiv Collection | Sabse Saste Fashion Deals — Men, Women & Kids",
+    title:
+      "Sabse Saste Ladies Suits, Men Coat Pant & Kids Wear | Lord Shiv Collection",
     description:
       "Direct Delhi wholesale & retail fashion starting at ₹99. Ladies Suits, Kurtis, Coat Pant & Kids Wear • Pan-India Delivery & Cash on Delivery Available.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lord Shiv Collection | Sabse Saste Fashion Deals",
+    title: "Sabse Saste Fashion Deals — Men, Women & Kids | Lord Shiv Collection",
     description:
       "Men, Women & Kids fashion starting at ₹99 • COD Available All India • Daily Live Sale 11:00 AM, 3 PM & 6 PM.",
   },

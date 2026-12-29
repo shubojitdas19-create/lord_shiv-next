@@ -1,11 +1,12 @@
 "use client";
 
-import React, { Suspense, useMemo, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { PRODUCTS } from "@/data/products";
+import { PRODUCTS, type Product } from "@/data/products";
+import { getStoreProducts } from "@/lib/api/client";
 import { getWhatsAppUrl } from "@/data/store";
 import { ProductCard } from "@/components/ProductCard";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
@@ -34,14 +35,27 @@ function ShopContent() {
       ? "under-999"
       : initialCategory || "all";
 
+  const [products, setProducts] = useState<Product[]>(PRODUCTS);
   const [activePill, setActivePill] = useState<string>(defaultTab);
   const [searchQuery, setSearchQuery] = useState<string>(initialQ);
   const [sortBy, setSortBy] = useState<"popular" | "combo" | "sale" | "low" | "high">("popular");
   const [selectedSize, setSelectedSize] = useState<string>("all");
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
 
+  useEffect(() => {
+    let active = true;
+    getStoreProducts({ limit: 100 }).then((liveProducts) => {
+      if (active && liveProducts.length > 0) {
+        setProducts(liveProducts);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const filteredProducts = useMemo(() => {
-    let list = [...PRODUCTS];
+    let list = [...products];
 
     if (activePill === "under-499") {
       list = list.filter((p) => p.price <= 499);
@@ -84,7 +98,7 @@ function ShopContent() {
     }
 
     return list;
-  }, [activePill, searchQuery, sortBy, selectedSize]);
+  }, [products, activePill, searchQuery, sortBy, selectedSize]);
 
   return (
     <div className="pb-20 md:pb-12">

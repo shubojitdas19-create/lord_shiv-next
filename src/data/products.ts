@@ -1,3 +1,11 @@
+export interface ProductVariant {
+  id: string;
+  title: string;
+  sku?: string | null;
+  priceOverride?: number | null;
+  stockQuantity: number;
+}
+
 export interface Product {
   id: string;
   slug: string;
@@ -6,6 +14,7 @@ export interface Product {
   price: number;
   mrp: number;
   sizes: string[];
+  variants?: ProductVariant[];
   badge?: string;
   fabric: string;
   description: string;
