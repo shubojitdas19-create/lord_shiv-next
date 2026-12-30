@@ -4,6 +4,8 @@ import { getStoreProducts } from "@/lib/api/client";
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.lordshivcollection.in";
 
+export const dynamic = "force-static";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await getStoreProducts({ limit: 200 });
   const now = new Date();

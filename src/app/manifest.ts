@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { STORE_INFO } from "@/data/store";
 
+export const dynamic = "force-static";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${STORE_INFO.name} — Wholesale & Retail Fashion`,
