@@ -11,8 +11,7 @@ export type StoreSettings = {
   flatShippingRate?: number;
 };
 
-const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3000";
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "";
 const STORE_ID =
   process.env.STORE_ID ||
   process.env.NEXT_PUBLIC_STORE_ID ||
@@ -21,7 +20,7 @@ const STORE_SLUG =
   process.env.NEXT_PUBLIC_STORE_SLUG || "lord-shiv-collection";
 
 async function fetchStorefront(endpoint: string, options?: RequestInit) {
-  if (!STORE_ID) return null;
+  if (!BACKEND_URL || !STORE_ID) return null;
 
   const cleanEndpoint = endpoint.startsWith("/") ? endpoint.slice(1) : endpoint;
   const separator = cleanEndpoint.includes("?") ? "&" : "?";
